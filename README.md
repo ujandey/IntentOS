@@ -27,7 +27,7 @@ It has two parts that share one repo and one Cloudflare Worker:
 ## Who it is for
 
 - **People who cannot see the screen well:** hands-free voice with start and stop tones, spoken results and announced status.
-- **People who cannot speak:** Sign to type reads Indian Sign Language fingerspelling from the camera, on the device. No video is uploaded.
+- **People who cannot speak:** Sign to type reads Indian Sign Language fingerspelling from the camera, on the device. No video is uploaded. See [sign-language-opencv/](sign-language-opencv/).
 - **People who do not write "prompt English":** English, Hindi and Hinglish input, typos included.
 - **People without money for AI tools:** everything runs on free tiers or your own laptop.
 
