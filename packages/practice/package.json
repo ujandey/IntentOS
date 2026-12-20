@@ -1,0 +1,29 @@
+{
+  "name": "@intentos/practice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sim": "./src/sim.ts"
+  },
+  "scripts": {
+    "build:runtime": "node scripts/build-runtime.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts"
+  },
+  "dependencies": {
+    "@intentos/contracts": "0.1.0",
+    "@intentos/renderer": "0.1.0",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  }
+}
