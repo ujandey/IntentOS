@@ -1,0 +1,70 @@
+{
+ "source": "irfansipai/isl-sign-recognition model.h5 (Keras 2.11)",
+ "quantisation": "int8 per output unit, symmetric",
+ "labels": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "O",
+  "P",
+  "Q",
+  "R",
+  "S",
+  "T",
+  "U",
+  "V",
+  "W",
+  "X",
+  "Y",
+  "Z"
+ ],
+ "layers": [
+  {
+   "in": 42,
+   "out": 1024,
+   "activation": "relu"
+  },
+  {
+   "in": 1024,
+   "out": 632,
+   "activation": "relu"
+  },
+  {
+   "in": 632,
+   "out": 328,
+   "activation": "relu"
+  },
+  {
+   "in": 328,
+   "out": 152,
+   "activation": "relu"
+  },
+  {
+   "in": 152,
+   "out": 35,
+   "activation": "softmax"
+  }
+ ],
+ "floatBytes": 17368,
+ "int8Bytes": 952648
+}

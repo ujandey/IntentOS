@@ -8,7 +8,8 @@
     "dev:mock": "MOCK=1 vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/sign/sign.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
@@ -19,6 +20,7 @@
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@hugeicons/core-free-icons": "^4.5.0",
     "@hugeicons/react": "^1.1.11",
+    "@mediapipe/tasks-vision": "1.5.0",
     "motion": "^12.43.0",
     "ogl": "^1.0.11",
     "react": "^19.2.0",
@@ -33,4 +35,3 @@
     "vite": "^8.0.0"
   }
 }
-

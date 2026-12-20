@@ -3,6 +3,7 @@
 // Pure and deterministic: no model calls, runs in the Worker and in the browser.
 
 import { DIRECTIONS, EMIL_SKILLS, SOURCES, type Direction, type SourceId } from "./catalog";
+import { hexToRgb, rgbToHex, rgbToHsl } from "./color";
 
 export { DIRECTIONS, SOURCES } from "./catalog";
 export type { Direction, Piece, PreviewKind, SourceId } from "./catalog";
@@ -243,9 +244,37 @@ export function pickThree(ranked: Ranked[], skip: string[] = []): Ranked[] {
 
 export type Palette = Direction["palette"];
 
-/** The direction's palette, flipped to a night or day version when the user asked for the other mood. */
-export function paletteFor(d: Direction, transcript: string): { palette: Palette; flipped: "night" | "day" | null } {
+const HEX6 = /^#[0-9a-f]{6}$/i;
+const mix = (a: string, b: string, t: number): string => {
+  const x = hexToRgb(a)!, y = hexToRgb(b)!;
+  return rgbToHex({ r: Math.round(x.r + (y.r - x.r) * t), g: Math.round(x.g + (y.g - x.g) * t), b: Math.round(x.b + (y.b - x.b) * t) });
+};
+
+/**
+ * Build site tokens from the colours measured in a reference (a link or an image), so the looks and the
+ * prompt take on the reference instead of the direction's stock palette. The most common colour is read
+ * as the background unless the user asked for dark or light; the most saturated colours become the accents,
+ * skipping hues the user banned. Returns null when the reference has too few usable colours.
+ */
+export function referencePalette(ref: Reference, d: Direction, n: Needs = readNeeds("")): Palette | null {
+  const cols = (ref.palette ?? []).filter((c) => HEX6.test(c)).map((hex) => ({ hex: hex.toLowerCase(), ...rgbToHsl(hexToRgb(hex)!) }));
+  if (cols.length < 2) return null;
+  const dark = n.dark ? true : n.light ? false : cols[0]!.l < 0.5;
+  const byLight = [...cols].sort((a, b) => a.l - b.l);
+  const darkest = byLight[0]!, lightest = byLight[byLight.length - 1]!;
+  const bg = dark ? (darkest.l < 0.22 ? darkest.hex : "#0d0d0f") : lightest.l > 0.86 ? lightest.hex : "#f6f6f3";
+  const text = dark ? (lightest.l > 0.8 ? lightest.hex : "#f5f5f7") : darkest.l < 0.25 ? darkest.hex : "#141416";
+  const surface = dark ? mix(bg, "#ffffff", 0.08) : bg === "#ffffff" ? "#f5f5f7" : "#ffffff";
+  const banned = (h: number) => n.bans.some((b) => inRange(h, b.from, b.to));
+  const vivid = cols.filter((c) => c.s >= 0.3 && c.l > 0.2 && c.l < 0.82 && !banned(c.h)).sort((a, b) => b.s - a.s);
+  return { bg, surface, text, muted: mix(text, bg, 0.42), accent: vivid[0]?.hex ?? d.palette.accent, accent2: vivid[1]?.hex ?? vivid[0]?.hex ?? d.palette.accent2 };
+}
+
+/** The direction's palette: taken from the reference when there is one, else flipped to a night or day version when the user asked for the other mood. */
+export function paletteFor(d: Direction, transcript: string, ref?: Reference | null): { palette: Palette; flipped: "night" | "day" | null; fromReference?: boolean } {
   const n = readNeeds(transcript);
+  const fromRef = ref ? referencePalette(ref, d, n) : null;
+  if (fromRef) return { palette: fromRef, flipped: null, fromReference: true };
   if (n.dark && d.mood === "light") {
     return { palette: { bg: "#0d0d0f", surface: "#18181c", text: d.palette.bg, muted: "#a3a3ad", accent: d.palette.accent, accent2: d.palette.accent2 }, flipped: "night" };
   }
@@ -426,9 +455,10 @@ export function composePlan(choice: TailorChoice): string {
 
   L.push("", "### Phase 3. Look");
   if (figmaOn) L.push("- Tokens come from Figma variables. Use the palette below only where Figma is silent.");
-  const { palette: p, flipped } = paletteFor(d, choice.transcript);
+  const { palette: p, flipped, fromReference } = paletteFor(d, choice.transcript, choice.reference);
+  if (fromReference) L.push("- These tokens are measured from the user's reference. Keep them; check them against the reference itself when you open it.");
   if (flipped) L.push(`- ${flipped === "night" ? "Night" : "Day"} version of ${d.name}: the user asked for a ${flipped === "night" ? "dark" : "light"} site, so the palette is flipped and the accents kept.`);
-  L.push(`- Tokens: --bg ${p.bg}; --surface ${p.surface}; --text ${p.text}; --muted ${p.muted}; --accent ${p.accent}; --accent-2 ${p.accent2}.${choice.reference?.palette?.length ? " Shift accents toward the reference palette where it improves the match." : ""}`);
+  L.push(`- Tokens: --bg ${p.bg}; --surface ${p.surface}; --text ${p.text}; --muted ${p.muted}; --accent ${p.accent}; --accent-2 ${p.accent2}.${choice.reference?.palette?.length && !fromReference ? " Shift accents toward the reference palette where it improves the match." : ""}`);
   L.push(`- Type: display ${d.type.display}; body ${d.type.body}. ${d.type.note} Self-host fonts with font-display: swap.`);
   L.push("- Avoid the usual AI tells: Inter for everything, purple-to-blue gradients, cards inside cards, grey text on colour, an icon tile above every heading.");
   if (needs.bans.length) L.push(`- The user banned: ${needs.bans.map((b) => b.word).join(", ")}. No colour token may use those hues.`);
@@ -557,4 +587,3 @@ export function applyTailor(basePrompt: string, choice: TailorChoice): string {
   const base = basePrompt.split(PLAN_MARKER)[0]!;
   return `${base}\n\n${composePlan(choice)}`;
 }
-

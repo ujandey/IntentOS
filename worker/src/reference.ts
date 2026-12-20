@@ -3,7 +3,7 @@ import { classifyLink } from "../../shared/tailor";
 import { hexToRgb, summarise, type Rgb } from "../../shared/tailor/color";
 import { HttpError } from "./http";
 
-export const REFERENCE_LIMITS = { bodyBytes: 2 * 1024, htmlBytes: 600 * 1024, timeoutMs: 6000, redirects: 3 } as const;
+export const REFERENCE_LIMITS = { bodyBytes: 2 * 1024, htmlBytes: 600 * 1024, timeoutMs: 6000, redirects: 3, stylesheets: 4, cssBytes: 400 * 1024, cssTimeoutMs: 4000 } as const;
 
 /** Reject hosts that are not ordinary public names: IP literals, localhost, internal suffixes. */
 export function publicHost(hostname: string): boolean {
@@ -38,8 +38,13 @@ function decode(s: string | undefined): string | undefined {
   return s?.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 }
 
-/** Read a page's source for colours, fonts, libraries and what it is about. No rendering, no scripts run. */
-export function analyzeHtml(html: string, url: string): ReferenceReport {
+/**
+ * Read a page's source for colours, fonts, libraries and what it is about. No rendering, no scripts run.
+ * `css` is the text of the page's linked stylesheets, where most sites keep their real colours and fonts.
+ */
+export function analyzeHtml(html: string, url: string, css = ""): ReferenceReport {
+  const page = html;
+  html = css ? `${page}\n${css}` : page;
   const title = decode(attr(html, /<title[^>]*>([^<]{1,300})<\/title>/i) ?? attr(html, /<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)/i));
   const description = decode(attr(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)/i) ?? attr(html, /<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)/i));
   const theme = attr(html, /<meta[^>]+name=["']theme-color["'][^>]+content=["']([^"']+)/i);
@@ -52,6 +57,8 @@ export function analyzeHtml(html: string, url: string): ReferenceReport {
     counts.set(key, (counts.get(key) ?? 0) + w);
   };
   for (const m of html.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b(?![\w-])/gi)) bump(m[1]!);
+  // Colours a site names as its brand, or paints surfaces and buttons with, say more than ones buried in borders and shadows.
+  for (const m of html.matchAll(/(?:--[\w-]*(?:accent|primary|brand|link|cta|button)[\w-]*|background(?:-color)?)\s*:\s*#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)) bump(m[1]!, 3);
   for (const m of html.matchAll(/rgba?\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})/gi)) {
     const hex = [m[1], m[2], m[3]].map((v) => Math.min(255, Number(v)).toString(16).padStart(2, "0")).join("");
     bump(hex);
@@ -125,11 +132,41 @@ export async function readReference(raw: string, fetcher: Fetcher = fetch): Prom
     }
     if (!res.ok) return unreadable(link.url, link.site, `The site answered ${res.status}.`);
     if (!/html/i.test(res.headers.get("content-type") ?? "")) return unreadable(link.url, link.site, "The link is not a web page.");
-    const report = analyzeHtml(await readCapped(res, REFERENCE_LIMITS.htmlBytes), link.url);
+    const html = await readCapped(res, REFERENCE_LIMITS.htmlBytes);
+    const report = analyzeHtml(html, link.url, await readStylesheets(html, url, fetcher));
     if (link.site) report.note = `${siteNote(link.site)} ${report.note ?? ""}`.trim();
     return report;
   }
   return unreadable(link.url, link.site, "Too many redirects.");
+}
+
+/** Fetch the page's first few linked stylesheets (public hosts only, capped, no redirects followed). Failures are skipped. */
+async function readStylesheets(html: string, base: URL, fetcher: Fetcher): Promise<string> {
+  const hrefs: string[] = [];
+  for (const m of html.matchAll(/<link\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (!/rel=["']?[^"'>]*stylesheet/i.test(tag)) continue;
+    const href = tag.match(/href=["']([^"']+)["']/i)?.[1] ?? tag.match(/href=([^\s>]+)/i)?.[1];
+    if (href) hrefs.push(href.replace(/&amp;/g, "&"));
+    if (hrefs.length >= REFERENCE_LIMITS.stylesheets) break;
+  }
+  const parts = await Promise.all(hrefs.map(async (href) => {
+    try {
+      const u = new URL(href, base);
+      if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+      if (!publicHost(u.hostname) || (u.port && u.port !== "80" && u.port !== "443")) return "";
+      const res = await fetcher(u.toString(), {
+        redirect: "manual",
+        headers: { accept: "text/css,*/*;q=0.1", "user-agent": "IntentOS-reference-reader/1.0" },
+        signal: AbortSignal.timeout(REFERENCE_LIMITS.cssTimeoutMs),
+      });
+      if (!res.ok) return "";
+      return await readCapped(res, REFERENCE_LIMITS.cssBytes);
+    } catch {
+      return "";
+    }
+  }));
+  return parts.join("\n");
 }
 
 function siteNote(site: string): string {
@@ -146,4 +183,3 @@ function unreadable(url: string, site: string | undefined, why: string): Referen
     note: `${why} The coding agent will open it with Playwright instead.${site ? ` ${siteNote(site)}` : ""}`,
   };
 }
-

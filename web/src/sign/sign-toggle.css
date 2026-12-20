@@ -1,0 +1,67 @@
+/* The Sign button beside the orb. Loaded with the dock; the panel's styles load with the panel. */
+.sign-toggle {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper) 14%, transparent);
+  color: var(--paper);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease);
+}
+
+.sign-toggle:hover {
+  background: color-mix(in srgb, var(--paper) 12%, transparent);
+}
+
+.sign-toggle:active {
+  transform: scale(0.94);
+}
+
+.sign-toggle[aria-expanded="true"] {
+  background: var(--signal);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 18%, transparent);
+  color: var(--signal-ink);
+}
+
+.sign-toggle:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* On phones the canvas zoom controls and the privacy button float where the panel opens; the panel carries its own privacy note. */
+@media (max-width: 719px) {
+  body:has(.sign-panel) .canvas-controls,
+  body:has(.sign-panel) .shell-dock-meta {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .sign-toggle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-toggle {
+    transition: none;
+  }
+
+  .sign-toggle:active {
+    transform: none;
+  }
+}

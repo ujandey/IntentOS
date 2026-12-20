@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import type { EngineId, Language } from "../../../shared/contract";
 import { transcribe } from "../api";
 import { earcon } from "../earcons";
@@ -10,6 +10,7 @@ import { DockDoom } from "./DockDoom";
 import PromptBar, { type PromptBarCommand, type PromptBarSource } from "../vendor/reactbits/PromptBar";
 import { ENGINE_OPTIONS, ENGINE_STATE_LABEL, engineNote, type EngineStatus } from "./EngineSwitch";
 import { MicButton } from "./MicButton";
+import { SignButton, SignPanel } from "../sign/SignButton";
 import { Thinking } from "./Thinking";
 import { LANGUAGE_NAMES } from "./labels";
 import "./composer.css";
@@ -43,6 +44,12 @@ export function Composer({ value, onChange, busy, engine, engineStatus, voiceAva
   const addText = (text: string) => {
     const current = valueRef.current.trim();
     onChange(current ? `${current} ${text}` : text);
+  };
+  const [signOpen, setSignOpen] = useState(false);
+  const signButton = useRef<HTMLButtonElement>(null);
+  const closeSign = () => {
+    setSignOpen(false);
+    signButton.current?.focus();
   };
   const [autoStop, setAutoStop] = useState(() => localStorage.getItem(AUTO_STOP_KEY) !== "off");
 
@@ -130,6 +137,19 @@ export function Composer({ value, onChange, busy, engine, engineStatus, voiceAva
       <h2 id="compose-h" className="dock-sr">What do you want built?</h2>
       <label htmlFor="transcript" className="dock-sr">Transcript (edit before refining)</label>
 
+      {signOpen && (
+        <Suspense fallback={null}>
+          <SignPanel
+            onClose={closeSign}
+            onUse={(text) => {
+              addText(text);
+              setHeard(null);
+              closeSign();
+            }}
+          />
+        </Suspense>
+      )}
+
       <div className="dock-row">
         <MicButton
           state={rec.state}
@@ -140,6 +160,7 @@ export function Composer({ value, onChange, busy, engine, engineStatus, voiceAva
           levelRef={rec.levelRef}
           phase={recording ? "listening" : rec.state === "requesting" || thinking ? "thinking" : "idle"}
         />
+        <SignButton ref={signButton} open={signOpen} onToggle={() => (signOpen ? closeSign() : setSignOpen(true))} />
         <PromptBar
           className="dock-bar"
           width="100%"
@@ -243,4 +264,3 @@ export function Composer({ value, onChange, busy, engine, engineStatus, voiceAva
     </section>
   );
 }
-

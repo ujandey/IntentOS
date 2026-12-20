@@ -164,7 +164,7 @@ export function TailorPanel({ web, transcript, state, onChange, rerunning = fals
               return (
                 <div key={r.id} className="tl-live-card" data-front={front ? "" : undefined} data-on={on ? "" : undefined} style={{ animationDelay: `${i * 90}ms` }}>
                   <div className="tl-chrome" aria-hidden="true"><i /><i /><i /><span>{d.name}</span></div>
-                  <Preview d={d} title={subject} palette={paletteFor(d, transcript).palette} live={front && !working} />
+                  <Preview d={d} title={subject} palette={paletteFor(d, transcript, state.reference).palette} live={front && !working} />
                   <button type="button" className="tl-live-hit" tabIndex={-1} aria-label={front ? `Use the ${d.name} look` : `Bring the ${d.name} look forward`} onClick={() => (front ? pick(i) : focus(i))} />
                 </div>
               );
@@ -211,7 +211,7 @@ export function TailorPanel({ web, transcript, state, onChange, rerunning = fals
               </p>
               <span className="tl-bar big" aria-hidden="true"><span style={{ transform: `scaleX(${shown.confidence / 100})` }} /></span>
               <span className="tl-swatches" aria-hidden="true">
-                {Object.entries(paletteFor(shownDir, transcript).palette).filter(([k]) => k !== "surface").map(([k, c]) => <span key={k} style={{ background: c }} />)}
+                {Object.entries(paletteFor(shownDir, transcript, state.reference).palette).filter(([k]) => k !== "surface").map(([k, c]) => <span key={k} style={{ background: c }} />)}
               </span>
               <button type="button" className={`tl-btn ${shownOn ? "" : "primary"}`} aria-pressed={shownOn} onClick={() => pick(focusI)}>
                 {shownOn ? "Selected" : "Use this look"}
@@ -316,4 +316,3 @@ export function TailorPanel({ web, transcript, state, onChange, rerunning = fals
     </section>
   );
 }
-

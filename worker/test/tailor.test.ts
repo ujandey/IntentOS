@@ -6,6 +6,7 @@ import {
   detectWebIntent,
   mcpConfig,
   pickThree,
+  paletteFor,
   rankDirections,
   readNeeds,
   readSubject,
@@ -288,3 +289,31 @@ describe("references", () => {
   });
 });
 
+describe("reference colours reach the looks", () => {
+  const page = `<html><head><title>Shop</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="http://10.0.0.1/x.css"></head><body style="color:#111111">hi</body></html>`;
+  const css = `:root{--brand-primary:#0071e3} body{background:#ffffff;background:#ffffff;color:#1d1d1f;font-family:"Sohne Var",sans-serif} a{color:#0071e3} .b{background-color:#0071e3}`;
+
+  it("reads linked stylesheets on public hosts only", async () => {
+    const asked: string[] = [];
+    const r = await readReference("https://shop.example.org/", async (url) => {
+      asked.push(url);
+      return url.endsWith(".css") ? new Response(css, { headers: { "content-type": "text/css" } }) : new Response(page, { headers: { "content-type": "text/html" } });
+    });
+    expect(asked).toEqual(["https://shop.example.org/", "https://shop.example.org/site.css"]);
+    expect(r.palette).toContain("#0071e3");
+    expect(r.fonts).toContain("Sohne Var");
+  });
+
+  it("turns a reference palette into site tokens, honouring bans", () => {
+    const d = DIRECTIONS[0]!;
+    const ref = { kind: "url" as const, label: "x", palette: ["#ffffff", "#1d1d1f", "#0071e3", "#ff3b30"] };
+    const p = paletteFor(d, "make a shop page", ref);
+    expect(p.fromReference).toBe(true);
+    expect(p.palette.bg).toBe("#ffffff");
+    expect(p.palette.text).toBe("#1d1d1f");
+    expect([p.palette.accent, p.palette.accent2].sort()).toEqual(["#0071e3", "#ff3b30"]);
+    expect(paletteFor(d, "make a shop page, no red", ref).palette.accent).toBe("#0071e3");
+    expect(paletteFor(d, "make a dark shop page", ref).palette.bg).toBe("#1d1d1f");
+    expect(paletteFor(d, "make a shop page", { kind: "url", label: "x" }).fromReference).toBeUndefined();
+  });
+});
