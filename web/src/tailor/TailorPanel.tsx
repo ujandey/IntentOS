@@ -3,9 +3,7 @@ import type { WebTailor } from "../../../shared/contract";
 import { DIRECTIONS, classifyLink, paletteFor, pickThree, rankDirections, type FigmaChoice, type Ranked, type Reference } from "../../../shared/tailor";
 import { readReference } from "../api";
 import { Thinking } from "../components/Thinking";
-import FlexCarousel, { type FlexCarouselItem } from "../vendor/reactbits/FlexCarousel";
-import { Preview } from "./Preview";
-import { hasWebGL2, lookImage, useLookFonts } from "./lookImage";
+import { Preview, BuildSkeleton } from "./Preview";
 import { readImage } from "./readImage";
 import "./tailor.css";
 
@@ -30,7 +28,8 @@ interface Props {
 
 /**
  * Stand-in for the tailor while /api/refine is in flight for a website request, or after it failed.
- * No invented progress: "generating" only means the request is out (the timer is real elapsed time);
+ * The skeleton's stage names describe the work, they are not measured progress; the timer is real elapsed time.
+ * "generating" only means the request is out;
  * "error" means it came back failed.
  */
 export function TailorPending({ status, onRetry }: { status: "generating" | "error"; onRetry?: () => void }) {
@@ -43,9 +42,9 @@ export function TailorPending({ status, onRetry }: { status: "generating" | "err
         {failed ? "The request failed before anything came back. Nothing was changed." : "They appear here as soon as your prompt is ready."}
       </p>
       <div className="tl-stage tl-stage-wait" data-status={status}>
-        <div className="tl-slots" aria-hidden="true"><span /><span /><span /></div>
+        <BuildSkeleton failed={failed} />
         <div className="tl-wait">
-          <Thinking large label={failed ? "Request failed" : "Request sent, waiting for your prompt"} status={failed ? "error" : "working"} timer={!failed} />
+          <Thinking label={failed ? "Request failed" : "Request sent, waiting for your prompt"} status={failed ? "error" : "working"} timer={!failed} />
           {failed && onRetry && <button type="button" className="tl-btn primary" onClick={onRetry}>Try again</button>}
         </div>
       </div>
@@ -84,25 +83,6 @@ export function TailorPanel({ web, transcript, state, onChange, rerunning = fals
 
   const setKey = three.map((r) => r.id).join("|");
   const subject = web.subject;
-  const fontsReady = useLookFonts();
-  const webgl = useMemo(hasWebGL2, []);
-
-  // One picture per look for the carousel. Redrawn only when the three, the subject or a palette changes.
-  const items = useMemo<FlexCarouselItem[] | null>(() => {
-    if (!webgl || !fontsReady) return null;
-    const out: FlexCarouselItem[] = [];
-    for (const r of three) {
-      const d = dir(r.id);
-      const palette = paletteFor(d, transcript).palette;
-      const src = lookImage(d, subject, palette);
-      if (!src) return null;
-      out.push({ id: `${d.id}|${subject}|${Object.values(palette).join(",")}`, src, alt: `${d.name} look`, title: d.name });
-    }
-    return out;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [setKey, subject, transcript, fontsReady, webgl]);
-  const carousel = webgl && (items !== null || !fontsReady);
-
   // Which look the carousel is resting on (its details show below). A new set of three starts on the best match.
   const [at, setAt] = useState({ key: setKey, i: 0 });
   const focusI = at.key === setKey ? Math.min(at.i, three.length - 1) : 0;
@@ -114,20 +94,6 @@ export function TailorPanel({ web, transcript, state, onChange, rerunning = fals
     set({ directionId: r.id, picked: true });
   };
   const group = useId();
-
-  // The carousel bends whatever lies outside its lens. Keep the lens wide enough that the centred card
-  // always sits flat inside it: on a narrow panel the default lens would warp the card being read.
-  const stageRef = useRef<HTMLDivElement>(null);
-  const [lens, setLens] = useState(0.8);
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const measure = () => { if (el.clientWidth) setLens(Math.max(0.8, Math.round((1.95 * el.clientHeight / el.clientWidth) * 100) / 100)); };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [carousel]);
 
   async function onFile(file: File | undefined) {
     if (!file || busy) return;
@@ -190,46 +156,26 @@ export function TailorPanel({ web, transcript, state, onChange, rerunning = fals
       <h3 id="tailor-h" className="tl-h">Which of these feels like {subject ? <em>{subject}</em> : "your site"}?</h3>
       <p className="tl-sub">Three looks cut for what you said, best fit first. Pick the one you vibe with; your prompt updates instantly.</p>
 
-      {carousel ? (
-        <>
-          <div className="tl-stage" ref={stageRef} data-working={working ? "" : undefined}>
-            {items ? (
-              <FlexCarousel
-                items={items}
-                preset="ribbon"
-                intro="deal"
-                aspect={1.6}
-                cardHeight={0.66}
-                gap={22}
-                radius={10}
-                lensWidth={lens}
-                lensHeight={lens}
-                bend={0.2}
-                dispersion={0.3}
-                squeeze={0.08}
-                focusOnClick={false}
-                selectOnArrive
-                autoplay={false}
-                captions={false}
-                captureWheel={false}
-                index={focusI}
-                selectedIndex={three.findIndex((r) => r.id === state.directionId)}
-                selectedColor="#ff5b1f"
-                edgeColor="#efe8da"
-                ariaLabel="Look previews. Arrow keys to browse, Enter to pick."
-                onChange={(i) => focus(i)}
-                onSelect={(i) => pick(i)}
-              />
-            ) : (
-              <div className="tl-wait"><Thinking label="Drawing your looks" timer={false} /></div>
-            )}
+      <div className="tl-stage tl-live" data-working={working ? "" : undefined} data-focus={focusI} key={setKey}>
+            {three.map((r, i) => {
+              const d = dir(r.id);
+              const on = state.directionId === r.id;
+              const front = i === focusI;
+              return (
+                <div key={r.id} className="tl-live-card" data-front={front ? "" : undefined} data-on={on ? "" : undefined} style={{ animationDelay: `${i * 90}ms` }}>
+                  <div className="tl-chrome" aria-hidden="true"><i /><i /><i /><span>{d.name}</span></div>
+                  <Preview d={d} title={subject} palette={paletteFor(d, transcript).palette} live={front && !working} />
+                  <button type="button" className="tl-live-hit" tabIndex={-1} aria-label={front ? `Use the ${d.name} look` : `Bring the ${d.name} look forward`} onClick={() => (front ? pick(i) : focus(i))} />
+                </div>
+              );
+            })}
             {working && (
               <div className="tl-veil">
                 {rerunning && !busy && <Thinking label="Re-cutting your prompt" timer={false} />}
               </div>
             )}
-            {items && !working && <p className="tl-hint" aria-hidden="true">Drag to browse &middot; click a look to pick it</p>}
-          </div>
+      </div>
+      {!working && <p className="tl-hint" aria-hidden="true">Live preview &middot; click a side look to bring it forward, click the front one to pick it</p>}
 
           <div className="tl-tabs" role="radiogroup" aria-labelledby="tailor-h">
             {three.map((r, i) => {
@@ -272,30 +218,6 @@ export function TailorPanel({ web, transcript, state, onChange, rerunning = fals
               </button>
             </div>
           </div>
-        </>
-      ) : (
-        <div className="tl-looks" role="group" aria-labelledby="tailor-h" data-working={working ? "" : undefined}>
-          {three.map((r, i) => {
-            const d = dir(r.id);
-            const on = state.directionId === r.id;
-            return (
-              <button key={r.id} type="button" aria-pressed={on} className="tl-look" data-on={on ? "" : undefined} onClick={() => pick(i)}>
-                <Preview d={d} title={subject} palette={paletteFor(d, transcript).palette} />
-                <span className="tl-look-body">
-                  <span className="tl-detail-name">
-                    {d.name}
-                    {on ? <span className="tl-badge on">Selected</span> : r.id === best ? <span className="tl-badge">Best match</span> : null}
-                  </span>
-                  <span className="tl-detail-vibe">{d.vibe}</span>
-                  <span className="tl-tab-meta"><span className="tl-tab-fit">{r.confidence}% fit</span></span>
-                  <span className="tl-bar" aria-hidden="true"><span style={{ transform: `scaleX(${r.confidence / 100})` }} /></span>
-                  <span className="tl-detail-why">Because {r.reasons.join(", ")}.</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
 
       <div className="tl-actions">
         <button type="button" className="tl-btn" onClick={() => setSkip((s) => [...new Set([...s, ...three.map((x) => x.id)])].slice(-(DIRECTIONS.length - 3)))}>
