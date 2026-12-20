@@ -1,0 +1,34 @@
+{
+  "name": "@intentos/renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build:runtime": "node scripts/build-runtime.mjs",
+    "build:fonts": "node scripts/build-fonts.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts"
+  },
+  "dependencies": {
+    "@intentos/contracts": "0.1.0"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "5.3.1",
+    "@fontsource/archivo": "5.3.1",
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/dm-serif-display": "5.3.1",
+    "@fontsource/fraunces": "5.3.2",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/source-sans-3": "5.3.2",
+    "@fontsource/source-serif-4": "5.3.2",
+    "@fontsource/work-sans": "5.3.1",
+    "@fontsource/zilla-slab": "5.3.1",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  }
+}
