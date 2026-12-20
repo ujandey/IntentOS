@@ -16,6 +16,39 @@ It has two parts that share one repo and one Cloudflare Worker:
 | What is done, partial or blocked | [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) |
 | Spec it was built from | [docs/spec/IntentOS_Fable.md](docs/spec/IntentOS_Fable.md) |
 
+## Highlights
+
+- **A working website, live now:** https://intentos.piyushnitagartala.workers.dev (refiner) and [/playtest/](https://intentos.piyushnitagartala.workers.dev/playtest/).
+- **Cloudflare end to end:** one Worker serves the app and API, a Durable Object runs each Playtest room, a rate-limit binding guards the API, and AI Gateway can front the model calls.
+- **Workers AI:** Qwen 3.8 27B for intent, Whisper for speech to text, Aura-2 for speech, bge-m3 for sorting Playtest notes.
+- **Gemini:** `gemini-3.5-flash-lite` as a selectable engine, with strict JSON output.
+- **Supabase** stores the leaderboard. A rules-only engine works with no model at all.
+
+## Who it is for
+
+- **People who cannot see the screen well:** hands-free voice with start and stop tones, spoken results and announced status.
+- **People who cannot speak:** Sign to type reads Indian Sign Language fingerspelling from the camera, on the device. No video is uploaded.
+- **People who do not write "prompt English":** English, Hindi and Hinglish input, typos included.
+- **People without money for AI tools:** everything runs on free tiers or your own laptop.
+
+## Install
+
+Needs Node 22.12 or newer and a free Cloudflare account.
+
+```sh
+git clone https://github.com/ujandey/IntentOS.git && cd IntentOS
+npm ci && npm --prefix web ci && npm --prefix worker ci
+npm --prefix web run dev:mock                 # try the UI locally, no account needed
+(cd worker && npx wrangler login && npx wrangler secret put GEMINI_API_KEY)   # optional: Gemini
+npm run edge:deploy                           # build and deploy to Cloudflare
+```
+
+More detail: [Run the studio](#run-the-studio), [Deploy on free tiers](#deploy-on-free-tiers). To help out, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+[MIT](LICENSE). Third-party parts keep their own licences, listed in [THIRD_PARTY.md](THIRD_PARTY.md); the sign-language model weights are GPL-3.0.
+
 ## The website
 
 Live at https://intentos.piyushnitagartala.workers.dev. Screenshots taken from the live site on 20 Dec 2026.
