@@ -197,3 +197,4 @@ function describeWin(a: Extract<Judged, { eligible: true }>, b: Extract<Judged, 
   if (a.m.timeoutMs !== b.m.timeoutMs) return "has the shorter declared timeout";
   return "wins the tie-break by id";
 }
+

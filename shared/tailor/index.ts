@@ -557,3 +557,4 @@ export function applyTailor(basePrompt: string, choice: TailorChoice): string {
   const base = basePrompt.split(PLAN_MARKER)[0]!;
   return `${base}\n\n${composePlan(choice)}`;
 }
+

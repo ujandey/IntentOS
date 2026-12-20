@@ -10,3 +10,4 @@ export function courtOptions(req: CapabilityRequest): CourtSvgOptions {
   if (typeof c.title === "string") opts.title = c.title.slice(0, 80);
   return opts;
 }
+

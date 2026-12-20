@@ -100,3 +100,4 @@ export function visibleItemIds(spec: SiteSpec, state: SiteState): string[] {
     .filter((i) => (f.kind === "maxPrice" ? i.price !== null && i.price <= f.value : i.tags.includes(f.value)))
     .map((i) => i.id);
 }
+

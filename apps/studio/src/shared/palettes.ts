@@ -47,3 +47,4 @@ export function paletteViolations(p: Palette, families: string[]): { token: keyo
 export function allowedPalettes(families: string[]): NamedPalette[] {
   return PALETTES.filter((p) => paletteViolations(p.palette, families).length === 0);
 }
+

@@ -64,3 +64,4 @@ describe("context budgeting", () => {
     expect(built.text).toContain("rule ".repeat(2000).trim());
   });
 });
+

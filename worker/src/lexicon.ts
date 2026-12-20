@@ -86,3 +86,4 @@ export function detectLexicon(text: string): LexiconResult {
   }
   return { total: hits.reduce((n, h) => n + h.count, 0), hits };
 }
+

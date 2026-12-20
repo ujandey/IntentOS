@@ -13,3 +13,4 @@ export function svgProblems(svg: string): string[] {
   if (/url\(\s*['"]?(?!#)/i.test(svg)) problems.push("references an external url()");
   return problems;
 }
+

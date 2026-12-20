@@ -101,3 +101,4 @@ export function suggestOrder(model: PreferenceModel, items: { id: string; featur
     why: `Ordered by ${n} comparisons you made: you leaned toward ${lean.join(" and ")}.${pinned.length ? " Your current pick stays first." : ""} This is a guess from a few choices, not a measurement, and it never changes what you picked.`,
   };
 }
+

@@ -64,3 +64,4 @@ export function audioContentType(req: Request): "audio/webm" | "audio/wav" {
   if (type === "audio/wav" || type === "audio/wave" || type === "audio/x-wav") return "audio/wav";
   throw new HttpError(415, "Content-Type must be audio/webm or audio/wav");
 }
+

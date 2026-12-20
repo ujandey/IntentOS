@@ -146,3 +146,4 @@ function unreadable(url: string, site: string | undefined, why: string): Referen
     note: `${why} The coding agent will open it with Playwright instead.${site ? ` ${siteNote(site)}` : ""}`,
   };
 }
+

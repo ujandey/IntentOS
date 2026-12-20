@@ -39,3 +39,4 @@ export function containsDevanagari(text: string): boolean {
 export function looksRomanHindi(text: string): boolean {
   return detectLanguage(text) === "hinglish" && !containsDevanagari(text);
 }
+

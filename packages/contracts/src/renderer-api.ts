@@ -10,3 +10,4 @@ export interface RenderOptions {
 }
 
 export type RenderSiteHTML = (spec: SiteSpec, opts: RenderOptions) => string;
+

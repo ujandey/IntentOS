@@ -18,3 +18,4 @@ describe("detectLanguage", () => {
     expect(detectLanguage("Do the thing and make the site load fast")).toBe("en");
   });
 });
+

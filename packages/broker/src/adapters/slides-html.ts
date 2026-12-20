@@ -74,3 +74,4 @@ export function slidesHtmlAdapter(ctx: AdapterContext): RegisteredAdapter {
   };
   return { adapter, lane: "tool" };
 }
+

@@ -33,3 +33,4 @@ export async function readImage(file: File): Promise<Reference> {
   if (!s) throw new Error("Could not read any colours from that image.");
   return { kind: "image", label: file.name.slice(0, 80) || "reference image", ...s };
 }
+

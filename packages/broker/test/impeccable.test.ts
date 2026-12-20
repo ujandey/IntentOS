@@ -90,3 +90,4 @@ describe.skipIf(!existsSync(sandbox))("impeccable runs with network denied", () 
     expect((JSON.parse(out) as { antipattern: string }[]).map((f) => f.antipattern)).toContain("side-tab");
   });
 });
+

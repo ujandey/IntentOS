@@ -51,3 +51,4 @@ When install commands or component names change, update `catalog.ts`. No third-p
 
 - `worker/test/tailor.test.ts` covers intent, needs, ranking, bans, skill selection, plan content, Figma, references, SSRF guards and the refine integration.
 - The router test covers the `/api/reference` consent and validation.
+

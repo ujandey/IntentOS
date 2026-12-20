@@ -1114,3 +1114,4 @@ export async function createStudioApp(opts: AppOptions): Promise<StudioApp> {
 
   return { app, token, store, bus, counters };
 }
+

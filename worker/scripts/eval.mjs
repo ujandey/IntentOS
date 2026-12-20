@@ -50,3 +50,4 @@ for (const file of files) {
 const n = files.length;
 console.log(`## totals over ${n} fixtures`);
 console.log(`- engine in ${totals.engineIn}, engine out ${totals.engineOut}, neurons ${totals.neurons.toFixed(1)} (mean ${(totals.neurons / n).toFixed(1)} per refine), mean latency ${Math.round(totals.ms / n)} ms`);
+

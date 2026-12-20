@@ -30,3 +30,4 @@ export function earcon(kind: Earcon): void {
     /* Audio is optional; the live region still announces the state. */
   }
 }
+

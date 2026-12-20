@@ -47,3 +47,4 @@ export function Kit({ files }: { files: KitFile[] }) {
     </section>
   );
 }
+

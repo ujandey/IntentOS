@@ -22,3 +22,4 @@ metadata:
 2. Apply exclusions to authored tokens and check them, not to photographs.
 3. Keep body contrast at 4.5:1 or more.
 4. Record the choices in DESIGN.md.
+

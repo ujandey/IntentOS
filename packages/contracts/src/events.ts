@@ -67,3 +67,4 @@ export interface HostMessage {
   nonce: string;
   command: HostCommand;
 }
+

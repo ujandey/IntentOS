@@ -19,3 +19,4 @@ export function findInstalledPackage(name: string, from: string = import.meta.di
     dir = parent;
   }
 }
+

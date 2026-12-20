@@ -8,3 +8,4 @@
   - `playbooks/bug-fix.md` from `pstack/skills/poteto-mode/playbooks/bug-fix.md`
 
 These files are reference data. IntentOS never loads them into a model prompt and never executes them. The typed policies in `src/skills/policies.ts` adapt individual steps and link each one back to its line here. Model directives, subagent delegation, hooks, harness commands, git and shell instructions are rejected; the rejected lines are listed in the same file.
+

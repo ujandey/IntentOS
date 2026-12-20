@@ -22,3 +22,4 @@ metadata:
 2. Prefer original generated assets; record licence and origin for each.
 3. Validate every asset (SVG safety, WAV header, ffprobe dimensions) before use.
 4. Keep the user's original media unchanged.
+

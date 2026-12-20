@@ -54,3 +54,4 @@ export async function readJson(req: Request, maxBytes: number): Promise<unknown>
     throw new HttpError(400, "Body is not valid JSON");
   }
 }
+

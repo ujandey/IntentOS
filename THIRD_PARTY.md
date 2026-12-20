@@ -147,3 +147,4 @@ Workspace packages used at runtime: `@intentos/contracts`, `@intentos/renderer`,
 | qrcode-generator | 2.0.4 | MIT (Kazuhiko Arase) | Encodes the join link as a QR code locally in the host page; drawn as SVG paths, no network | installed `package.json` and the license header in `dist/qrcode.mjs` |
 
 Model: `@cf/baai/bge-m3` on Workers AI, called through the `AI` binding. Model weights are not redistributed. The anchor vectors in `src/shared/anchors.v1.json` and the recorded vectors in `fixtures/recorded-embeddings.v1.json` are outputs of that model for text written by this project.
+

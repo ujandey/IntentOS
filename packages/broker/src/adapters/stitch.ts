@@ -208,3 +208,4 @@ export function stitchAdapter(ctx: AdapterContext, opts: StitchOptions = {}): Re
 function redactMessage(text: string): string {
   return text.replace(/https?:\/\/\S+/g, (u) => redactUrl(u)).replace(/(key|token)=[^&\s]+/gi, "$1=[redacted]").slice(0, 300);
 }
+

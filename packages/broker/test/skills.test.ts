@@ -111,3 +111,4 @@ describe("pstack-derived policies", () => {
     expect(() => proto.record("scope-decision", "patch", "x")).toThrow("does not accept patch evidence");
   });
 });
+

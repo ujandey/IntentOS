@@ -7,3 +7,4 @@ export const SAMPLES = [
   { id: "xqc-2", label: "xQc: gauntlet loop", text: xqc2.trim() },
   { id: "hinglish-1", label: "Hinglish: college fest site", text: hinglish1.trim() },
 ];
+

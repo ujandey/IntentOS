@@ -58,3 +58,4 @@ export const EditWireSchema = z.strictObject({
 });
 export type EditWire = z.infer<typeof EditWireSchema>;
 export const EDIT_WIRE_JSON_SCHEMA = z.toJSONSchema(EditWireSchema);
+

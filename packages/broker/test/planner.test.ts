@@ -130,3 +130,4 @@ describe("planner eligibility and ranking", () => {
     expect(d!.explanation).toBe("Nothing can run yet: video.trim needs video/* input, so ask the user to add it.");
   });
 });
+

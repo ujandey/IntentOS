@@ -73,3 +73,4 @@ export function slideOutline(brief: Brief, plan: Plan): { title: string; subtitl
     slides: outline.map((h) => ({ heading: h.slice(0, 120), points: h === "The problem" || h === "The idea" ? brief.mustHave.slice(0, 3).map((m) => m.text.slice(0, 240)) : [] })),
   };
 }
+

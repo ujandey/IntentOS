@@ -18,3 +18,4 @@ Open http://127.0.0.1:5310/ and choose manual mode for a deterministic offline r
 4. Try an unrelated game. Inspect the plan and concept evidence. Dismiss an unwanted interpretation and check ENGINEERING.md. Unconfirmed terms are proposals.
 
 Run npm run typecheck, npm test and npm run test:e2e with Chrome installed. For the separate edge app run npm --prefix worker ci, npm --prefix web ci, npm --prefix worker test, npm --prefix worker run typecheck, npm --prefix web run build and npm run edge:dry-run. Do not deploy or enable provider bindings for an offline rehearsal.
+

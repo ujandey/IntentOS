@@ -105,3 +105,4 @@ export function nativeTokens(d: DesignDoc) {
     scale: { type: { $type: "number", $value: d.typeScale } },
   };
 }
+

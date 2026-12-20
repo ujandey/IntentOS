@@ -32,3 +32,4 @@ process.on("SIGTERM", shutdown);
 
 await app.listen({ host: "127.0.0.1", port });
 console.log(`IntentOS studio: http://127.0.0.1:${port}/`);
+

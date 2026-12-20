@@ -224,3 +224,4 @@ Demo sequence: invite one participant to phrase a real idea → show alternative
 
 Begin implementation now when this brief is used during the authorized build window. Work until the end-to-end artifact passes the checks above or a concrete dependency blocks a specific feature. Never stop at scaffolding.
 
+

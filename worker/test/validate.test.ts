@@ -63,3 +63,4 @@ describe("parseSpeakRequest", () => {
     expect(fail(() => parseSpeakRequest({ text: "a".repeat(301) }))).toEqual([400, "text is too long (max 300 characters)"]);
   });
 });
+

@@ -217,3 +217,4 @@ const LatticeLoader: React.FC<LatticeLoaderProps> = ({
 };
 
 export default LatticeLoader;
+

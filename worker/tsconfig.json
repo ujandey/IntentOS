@@ -16,3 +16,4 @@
   },
   "include": ["src", "../shared/contract.ts"]
 }
+

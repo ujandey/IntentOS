@@ -33,3 +33,4 @@ export function Entry({ onSubmit }: { onSubmit: (name: string) => void }) {
     </main>
   );
 }
+

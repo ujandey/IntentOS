@@ -30,3 +30,4 @@ it("requires the complete offline policy exactly once in the head before active 
     html.replace("<head>", "<head><style>p{color:red}</style>"),
   ]) expect(inspectExport(changed).status).toBe("fail");
 });
+

@@ -43,3 +43,4 @@ export function PromptCard({ prompt }: { prompt: string }) {
     </section>
   );
 }
+

@@ -12,3 +12,4 @@ export function tokenReport(transcript: string, prompt: string, engineIn: number
   const savedPct = raw > 0 ? Math.round((saved / raw) * 1000) / 10 : 0;
   return { raw, refined, saved, savedPct, engineIn, engineOut, method: "estimate" };
 }
+

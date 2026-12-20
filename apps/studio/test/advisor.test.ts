@@ -128,3 +128,4 @@ it("preserves open vocabulary in the handoff without elevating it to a requireme
  expect(proposals(brief)).toHaveLength(1);
  expect(nextTaskPrompt({brief,name:"test"} as Project,[])).toContain("Consider Intersection Observer");
 });
+

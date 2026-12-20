@@ -24,3 +24,4 @@ export function engineNote(status: EngineStatus): string | null {
   if (off.length === 0) return null;
   return `${off.map((o) => o.name).join(", ").replace(/, ([^,]*)$/, " and $1")} ${off.length > 1 ? "are" : "is"} not available on this server.`;
 }
+

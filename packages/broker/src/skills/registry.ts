@@ -192,3 +192,4 @@ export class SkillRegistry {
     return { mandatory, optional, rejected: rejected.sort((a, b) => a.id.localeCompare(b.id)), estimatedTokens: tokens, budgetTokens: input.budgetTokens };
   }
 }
+

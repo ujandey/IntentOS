@@ -62,3 +62,4 @@ describe("design.lint_tokens via @google/design.md 0.5.0", () => {
     expect(tokens.color.accent!.$value).toBe("#8b5cf6");
   });
 });
+

@@ -21,3 +21,4 @@ metadata:
 1. Request court geometry, physics and sound as separate operations.
 2. If a physics engine is missing, use the analytic shuttle trajectory and say so.
 3. Test a deterministic hit, a miss and a reset.
+

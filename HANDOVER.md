@@ -54,3 +54,4 @@ Use this to pick the work up again. The overall state is in `IMPLEMENTATION_STAT
 - **Recorded run.** `apps/studio/examples/recorded-run/` must be re-recorded with `npm run record-example -w apps/studio` whenever renderer output changes. Its hash check will flag a stale copy.
 - **Renderer runtime changes** require `npm run build:runtime -w packages/renderer`, then `npm run build -w apps/edge` to regenerate the CSP hash, then a redeploy.
 - **Workers AI free quota** is 10,000 neurons a day, shared with the refiner. Playtest has used about 2 neurons in total so far.
+

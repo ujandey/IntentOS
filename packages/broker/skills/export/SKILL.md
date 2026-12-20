@@ -22,3 +22,4 @@ metadata:
 2. Include DESIGN.md, tokens.json, BAN.md, checks.json, notices and receipt.json.
 3. Exclude credentials, raw prompts and private files by default.
 4. End with a copyable next task that names paths and current evidence.
+

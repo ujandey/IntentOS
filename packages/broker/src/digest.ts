@@ -21,3 +21,4 @@ function sortDeep(value: unknown): unknown {
 export function digestOf(value: unknown): string {
   return sha256Hex(canonicalJson(value));
 }
+

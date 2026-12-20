@@ -124,3 +124,4 @@
 .canvas-grid { background-image: radial-gradient(circle at 1px 1px, rgb(246 248 255 / 0.22) 0.8px, transparent 1.4px); }
 .canvas-controls { border-radius: 999px; padding: 4px 6px; background: rgb(7 10 20 / 0.6); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
 @media (prefers-reduced-motion: reduce) { .cnode-frame { animation: none; } .cnode { transition: none; } }
+

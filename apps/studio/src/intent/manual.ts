@@ -241,3 +241,4 @@ export function manualFacts(raw: string, opts: { id: string; revision: number })
 export function manualBrief(raw: string, opts: { id: string; revision: number }): Brief {
   return manualFacts(raw, opts).brief;
 }
+

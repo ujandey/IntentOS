@@ -54,3 +54,4 @@ export function descendants(requests: CapabilityRequest[], id: string): Set<stri
   }
   return out;
 }
+

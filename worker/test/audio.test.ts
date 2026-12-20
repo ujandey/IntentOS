@@ -65,3 +65,4 @@ describe("speak", () => {
     expect((await speak(whisperRun, "hi", { env: {} })).provider).toBe("workers-ai");
   });
 });
+

@@ -50,3 +50,4 @@ export const DirectionSchema = z.strictObject({
   rationale: short(240),
 });
 export type Direction = z.infer<typeof DirectionSchema>;
+

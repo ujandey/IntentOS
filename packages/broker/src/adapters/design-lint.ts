@@ -193,3 +193,4 @@ export function nativeTokenLintAdapter(ctx: AdapterContext): RegisteredAdapter {
   return { adapter, lane: "tool" };
 }
 
+

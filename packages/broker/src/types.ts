@@ -21,3 +21,4 @@ export function isRemote(m: AdapterManifest): boolean {
 export function emptyUsage() {
   return { wallMs: 0, modelRequests: 0, remoteRequests: 0, feeInr: 0 as number | null, tokensIn: null as number | null, tokensOut: null as number | null };
 }
+

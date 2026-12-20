@@ -88,3 +88,4 @@ export function installSecurity(app: FastifyInstance, opts: SecurityOptions): vo
     return payload;
   });
 }
+

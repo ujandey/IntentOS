@@ -83,3 +83,4 @@ export async function leaderboard(cfg: StoreConfig | null): Promise<LeaderboardR
   }
   return aggregateLeaderboard((await res.json()) as LeaderboardSource[]);
 }
+

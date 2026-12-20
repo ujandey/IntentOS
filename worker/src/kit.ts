@@ -128,3 +128,4 @@ export function buildKit(input: KitInput): KitFile[] {
     { path: "mcp.example.json", content: mcpJson(input) },
   ];
 }
+

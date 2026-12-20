@@ -21,3 +21,4 @@ export function auditTokens(palette: Palette, minContrast: number) {
   const pairs = auditPalette(palette, minContrast);
   return { pairs, ok: pairs.every((p) => p.passes) };
 }
+

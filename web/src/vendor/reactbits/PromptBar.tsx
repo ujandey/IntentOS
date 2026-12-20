@@ -1060,3 +1060,4 @@ const PromptBar: React.FC<PromptBarProps> = ({
 };
 
 export default PromptBar;
+

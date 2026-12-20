@@ -50,3 +50,4 @@ export function Thinking({ label, status = "working", pattern, compact = false, 
     />
   );
 }
+

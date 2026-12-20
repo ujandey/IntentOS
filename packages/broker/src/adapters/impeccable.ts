@@ -194,3 +194,4 @@ export function impeccableAdapter(ctx: AdapterContext, opts: ImpeccableOptions =
   };
   return { adapter, lane: "tool" };
 }
+

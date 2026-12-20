@@ -24,3 +24,4 @@ metadata:
 4. No horizontal overflow at 360px wide.
 5. Motion stops when reduced motion is requested.
 6. Every referenced image or sound exists.
+

@@ -80,3 +80,4 @@ export function courtSvgMcpAdapter(ctx: AdapterContext, opts: CourtSvgMcpOptions
   };
   return { adapter, lane: "tool", client: getClient };
 }
+

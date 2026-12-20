@@ -414,3 +414,4 @@ p.tp-title[style] { display: flex !important; max-height: 2em; }
 
 /* Inside a canvas frame the frame's own title already says "Pick a look". */
 .cnode .tl-kicker { display: none; }
+

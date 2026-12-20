@@ -26,3 +26,4 @@
 - **Nothing works live.** Open the "Recorded run" in the studio. It is a real earlier export, labelled as a recording, from `apps/studio/examples/recorded-run/`.
 - **No network for Playtest.** Show `docs/screenshots/live-*.png` and `apps/edge/docs/LIVE_RECEIPT.md`. Both come from a real run against workers.dev.
 - **Workers AI quota is used up.** Playtest switches to the manual issue picker, labelled manual. The rest of the flow is unchanged.
+

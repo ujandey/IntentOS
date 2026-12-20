@@ -27,3 +27,4 @@ export class EventBus {
 export function runEmitter(bus: EventBus, base: { requestId: string; runId: string; projectId: string }) {
   return (phase: RunPhase, outcome: RunOutcome, message = "", quantities: Record<string, number> = {}) => bus.emit({ ...base, phase, outcome, message, quantities });
 }
+

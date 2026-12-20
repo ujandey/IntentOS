@@ -253,3 +253,4 @@ The Workers AI free allowance is 10,000 neurons a day. A Cloud refine costs abou
 ### Credits
 
 The xQc material is affectionate parody. The samples are original rants in his style, not transcripts. The sticker in `web/public/xqc.png` uses a photo of xQc shared with his permission, captioned "Your job is to execute the code. My job is to write slop prompts."
+

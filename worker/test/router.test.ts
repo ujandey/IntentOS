@@ -125,3 +125,4 @@ it("reference reader requires consent, validates input and never fetches Figma o
   expect(((await figma.json()) as { kind: string }).kind).toBe("figma");
   expect((await post({ url: "http://127.0.0.1/admin" })).status).toBe(400);
 });
+

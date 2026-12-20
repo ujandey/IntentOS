@@ -87,3 +87,4 @@ var m=/^#s(\\d+)$/.exec(location.hash);show(m?parseInt(m[1],10)-1:0);
 </html>
 `;
 }
+

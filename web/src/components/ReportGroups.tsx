@@ -67,3 +67,4 @@ export function ReportGroups({ report }: { report: IntentReport }) {
     </section>
   );
 }
+

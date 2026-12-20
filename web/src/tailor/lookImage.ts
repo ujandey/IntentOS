@@ -565,3 +565,4 @@ export function hasWebGL2(): boolean {
   }
   return gl2;
 }
+

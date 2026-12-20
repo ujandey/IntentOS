@@ -148,3 +148,4 @@ export interface Broker {
   selectSkills(input: { domain: string; tags: string[]; budgetTokens: number }): SkillSelection;
   dispose(): Promise<void>;
 }
+

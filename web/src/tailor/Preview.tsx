@@ -232,3 +232,4 @@ export function BuildSkeleton({ failed = false }: { failed?: boolean }) {
     </div>
   );
 }
+

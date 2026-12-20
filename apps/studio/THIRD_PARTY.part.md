@@ -25,3 +25,4 @@ Verified 2026-12-19 by reading `name`, `version` and `license` from each install
 | IBM Plex Mono (latin 400, 500) | @fontsource/ibm-plex-mono 5.3.2 | OFL-1.1 | Mono numerals in the inspector, metrics and progress | package.json license field and bundled LICENSE |
 
 Workspace packages used at runtime: `@intentos/contracts`, `@intentos/renderer`, `@intentos/broker` (first-party, see their own notices).
+

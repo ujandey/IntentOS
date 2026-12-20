@@ -115,3 +115,4 @@ Transcripts and prompts are not stored. If Supabase is not configured, the Worke
 | `supabase/schema.sql` | Table and policies |
 | `fixtures/` | Sample transcripts, including two real xQc clips |
 | `docs/` | Spec, novelty check, evaluation report |
+

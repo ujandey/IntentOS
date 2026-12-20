@@ -21,3 +21,4 @@ for (const p of PALETTES) for (const domain of ["tournament", "shop", "content"]
 }
 await b.close();
 console.log(fails.length ? fails.join("\n") : "no contrast failures");
+

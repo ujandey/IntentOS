@@ -105,3 +105,4 @@ describe("assets.search", () => {
     expect(receipts[0]!.limitations).toContain("No catalogue asset matched; nothing was invented.");
   });
 });
+

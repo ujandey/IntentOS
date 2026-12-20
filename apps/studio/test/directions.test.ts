@@ -83,3 +83,4 @@ describe("pairwise preference", () => {
     for (const v of Object.values(m.weights)) expect(Math.abs(v)).toBeLessThan(10);
   });
 });
+

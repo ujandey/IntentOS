@@ -48,3 +48,4 @@ export function meterLevel(source: MediaStream, out: { current: number }): () =>
     void ctx.close().catch(() => {});
   };
 }
+

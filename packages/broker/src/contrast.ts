@@ -52,3 +52,4 @@ export function hueDegrees(hex: string): number | null {
   h *= 60;
   return h < 0 ? h + 360 : h;
 }
+

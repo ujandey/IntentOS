@@ -22,3 +22,4 @@ metadata:
 2. Replace long observations with a digest handle and keep the lines that matter.
 3. Keep the latest errors in full; compact older successes to counts with handles.
 4. Never drop code, quotes, units, schemas, locks, paths or failing assertions.
+

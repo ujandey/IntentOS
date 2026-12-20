@@ -35,3 +35,4 @@ group by lower(trim(name))
 order by xqc_total desc, tokens_saved desc, runs desc;
 
 revoke all on table public.leaderboard from anon, authenticated;
+

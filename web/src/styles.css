@@ -559,3 +559,4 @@ html.shake body { animation: shake 0.28s linear; }
 /* ---------- Hands-free extras: auto-stop toggle, read aloud ---------- */
 .composer > .check { margin-top: 12px; font-size: 0.84em; color: var(--dim); }
 .read-aloud { justify-self: start; }
+

@@ -37,3 +37,4 @@ The user should be able to describe a sensation without knowing its technical na
 Node >=22.12. From repository root run npm ci, npm run build:runtime -w packages/renderer, npm run typecheck, npm run build, npm test, npm run test:e2e. Use npm --prefix worker ci and npm --prefix web ci for the separate app. Run npm --prefix worker test, npm --prefix worker run typecheck and npm run edge:dry-run. Run npm start for Studio after build. To run without the tsx CLI pipe, from apps/studio run node --import tsx src/server/main.ts. For Qwen install Ollama and explicitly pull qwen3.5:4b. The Worker needs separate deployment approval. No real credentials in commits, data files or logs.
 
 For each change show the failing example, smallest correction and rerun result. Preserve changes under version control and report exact tests, limitations, privacy boundaries and release blockers. Do not rebuild everything from scratch.
+

@@ -59,3 +59,4 @@ export function ReadAloud({ text, label = "Read aloud" }: { text: string; label?
     </span>
   );
 }
+

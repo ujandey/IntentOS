@@ -5,3 +5,4 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   hi: "Hindi",
   hinglish: "Hinglish",
 };
+

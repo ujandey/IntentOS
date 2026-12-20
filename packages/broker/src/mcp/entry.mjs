@@ -25,3 +25,4 @@ registerHooks({
 });
 
 await import("./server.ts");
+

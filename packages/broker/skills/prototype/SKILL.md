@@ -24,3 +24,4 @@ metadata:
 4. Put every variant behind one labelled switch.
 5. Capture one screenshot or observed output per variant on the real rendering surface.
 6. Present the variants, tradeoffs and a recommendation. Say the variants are throwaway.
+

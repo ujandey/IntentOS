@@ -29,3 +29,4 @@ describe("tokens", () => {
     expect(countTokens(HINGLISH1)).toBe(88);
   });
 });
+

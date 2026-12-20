@@ -93,3 +93,4 @@ export function XqcCounter({ xqc }: { xqc: IntentReport["xqc"] }) {
     </>
   );
 }
+

@@ -92,3 +92,4 @@ export function installVoice(app: FastifyInstance, opts: VoiceOptions, bus: Even
     return { text, language, receipt };
   });
 }
+

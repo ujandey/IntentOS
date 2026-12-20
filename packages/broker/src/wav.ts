@@ -127,3 +127,4 @@ export function synthSfx(kind: SfxKind, sampleRate = 44_100, seed = 7): PcmSpec 
   }
   return { sampleRate, samples: out };
 }
+

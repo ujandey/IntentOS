@@ -55,3 +55,4 @@ export function sfxWavAdapter(ctx: AdapterContext): RegisteredAdapter {
   };
   return { adapter, lane: "tool" };
 }
+

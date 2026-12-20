@@ -31,3 +31,4 @@ lines.push(["Built UI", existsSync(ui) ? "ok" : "missing", existsSync(ui) ? "dis
 for (const [name, st, detail] of lines) console.log(`${st === "ok" ? "OK      " : st === "optional" ? "OPTIONAL" : "MISSING "} ${name}: ${detail}`);
 console.log("\nDoctor never installs anything. Start with: npm run start -w apps/studio, then open http://127.0.0.1:5310/");
 process.exit(lines.some(([, st]) => st === "missing") ? 1 : 0);
+

@@ -53,3 +53,4 @@ export function manifest(partial: Omit<AdapterManifest, "platforms" | "offline" 
 }
 
 export const noopCancel = async () => undefined;
+

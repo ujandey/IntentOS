@@ -49,3 +49,4 @@ export function assetsSearchAdapter(ctx: AdapterContext): RegisteredAdapter {
   };
   return { adapter, lane: "tool" };
 }
+

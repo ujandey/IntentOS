@@ -44,3 +44,4 @@ mkdirSync(out, { recursive: true });
 const f = join(out, `qwen-live-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
 writeFileSync(f, JSON.stringify({ model: status.chosen, digest: status.digest, ollama: status.version, rows }, null, 2));
 console.log(`Saved ${f}`);
+

@@ -19,3 +19,4 @@ Checked 2026-12-19 on darwin-arm64, Node 26.13.0. Versions are exact pins in `pa
 | FFmpeg / ffprobe | system install (Homebrew 9.1 here), not bundled | executed with `execFile`, fixed argument lists | `video.trim`, `video.thumbnail` | detected at runtime | n/a | LGPL/GPL depending on build; not redistributed | feature-detected | `test/ffmpeg.test.ts` |
 
 Adaptations: `src/skills/policies.ts` restates individual pstack steps in new words and links each to a line of the vendored file. Rejected upstream directives (subagent delegation, model selection, `/loop`, control skill, git staging, opening a PR, CDN and dev server) are listed with line numbers in the same file.
+

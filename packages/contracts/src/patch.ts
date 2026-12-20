@@ -76,3 +76,4 @@ export async function applyPatch(spec: SiteSpec, patch: Patch): Promise<ApplyRes
 export function diffPaths(a: SiteSpec, b: SiteSpec): PatchPath[] {
   return PATCHABLE_PATHS.filter((p) => readPath(a, p) !== readPath(b, p));
 }
+

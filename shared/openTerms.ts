@@ -24,3 +24,4 @@ export const proposal = (m:{term:string,check:string}) => "Consider "+m.term+" â
 export function proposals(b:{constraints:readonly {scope:string,confidence:string,text:string,evidence:string}[]}){
   return b.constraints.filter(c=>c.scope==="platform"&&c.confidence==="inferred"&&c.text.startsWith("Consider "));
 }
+

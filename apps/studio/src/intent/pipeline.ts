@@ -228,3 +228,4 @@ export async function interpret(raw: string, opts: InterpretOptions): Promise<In
   notes.push(`The local model's answer could not be used (${attempts.at(-1)?.error ?? "unknown error"}). Built from your words instead (manual mode).`);
   return { brief: m.brief, kind: m.kind, attempts, notes };
 }
+

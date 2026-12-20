@@ -4,3 +4,4 @@ export class DurableObject<Env = unknown> {
     readonly env: Env,
   ) {}
 }
+

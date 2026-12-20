@@ -96,3 +96,4 @@ describe("real MCP stdio round trip", () => {
     expect(processAlive(pid)).toBe(false);
   });
 });
+

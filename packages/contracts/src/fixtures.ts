@@ -75,3 +75,4 @@ export const SAMPLE_SHOP: SiteSpec = {
   },
   locked: [],
 };
+

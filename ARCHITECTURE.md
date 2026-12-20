@@ -33,3 +33,4 @@ The uploaded tree supersedes GitHub HEAD 1c31baf. Keep the two entry points sepa
 5. Use Workers for consented voice and shared feedback, with binding-backed inference and bounded room state. No default sync of private briefs. No public deployment in this audit.
 
 See [research](RESEARCH.md), [historical model card](research/SOURCES.md) and [original design review](docs/spec/Intentos_Critical_Review_Report.md).
+

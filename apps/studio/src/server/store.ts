@@ -260,3 +260,4 @@ export class ProjectStore {
     await rm(this.dir(id), { recursive: true, force: true });
   }
 }
+

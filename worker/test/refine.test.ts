@@ -166,3 +166,4 @@ it("carries an unlisted model proposal into the agent prompt only with evidence"
  expect(report.prompt).toContain("Keep with next");
  expect(report.prompt).not.toContain("Fake");
 });
+

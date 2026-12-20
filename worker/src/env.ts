@@ -9,3 +9,4 @@ export interface Env extends IntentBackendEnv, PlaytestEnv, ProviderEnv {
   SUPABASE_URL?: string;
   SUPABASE_SERVICE_KEY?: string;
 }
+

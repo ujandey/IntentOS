@@ -298,3 +298,4 @@ export const EMIL_SKILLS: { name: string; when: RegExp | "always"; use: string }
   { name: "fix-layout-shift", when: /photo|image|gallery|portfolio|product|menu/i, use: "Reserve image space (width/height or aspect-ratio); CLS < 0.05 at mobile and desktop." },
   { name: "animation-performance", when: "always", use: "Run last on anything that animates continuously (backgrounds, marquees)." },
 ];
+

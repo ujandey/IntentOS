@@ -63,3 +63,4 @@ export function concepts(b:BriefLike,reviews:Review[]=[]){
     decision:b.avoid.some(c=>key(c.text).includes(key(m.term)))?"excluded":reviews.find(r=>r.term===m.term)?.decision??(m.basis==="choice"?"selected":"pending")
   }));
 }
+

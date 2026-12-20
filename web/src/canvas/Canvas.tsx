@@ -155,3 +155,4 @@ export function CanvasNode({ ref, id, title, col = 0, row = 0, width = 560, dim 
     </section>
   );
 }
+

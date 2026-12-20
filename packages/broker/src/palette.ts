@@ -14,3 +14,4 @@ export function paletteFrom(req: CapabilityRequest): Palette {
   };
   return PaletteSchema.parse(candidate);
 }
+

@@ -87,3 +87,4 @@ export function runChecks(spec: SiteSpec, brief: Brief | null, goal: Goal | null
 export function verdict(checks: CheckResult[]): "ready" | "needs-review" {
   return checks.some((c) => c.status === "fail") ? "needs-review" : "ready";
 }
+

@@ -2,3 +2,4 @@
 export function jsonEnvelope(s:string):string {
   return /^\s*```json[ \t]*\r?\n([\s\S]*?)\r?\n```\s*$/i.exec(s)?.[1]??s;
 }
+

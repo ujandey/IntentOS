@@ -6,3 +6,4 @@ These are not registered adapters. Nothing here runs.
 - caveman-shrink (https://github.com/JuliusBrussee/caveman) over stdin for oversized sanitized catalogues only, with `DO_NOT_TRACK=1`, a private `CAVEMAN_CCR_DB` and a recovery test that rejects output changing tool names, arguments, permissions or routing. Not started.
 - `game.physics` operation (Rapier or analytic trajectory) once the contracts add it.
 - PptxGenJS editable slides after licence check.
+

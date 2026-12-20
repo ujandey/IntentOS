@@ -304,3 +304,4 @@ export function buildPlanZip(p: Project, artifacts: { artifact: Artifact; bytes:
   put("README.md", `# ${p.brief?.title ?? p.name}\n\n${plan.label}. Start with PLAN.md, ENGINEERING.md and TASKS.md. BAN.md lists what must not happen.\n`);
   return zipSync(files, { level: 6, mtime: new Date("2026-01-01T00:00:00Z") });
 }
+

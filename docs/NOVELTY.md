@@ -103,3 +103,4 @@ A GitHub repo search for "stated inferred requirements prompt" returned 0 result
 - The GitHub search results for "voice to prompt coding agent" and "prompt enhancer coding agent" were mostly irrelevant or cut off.
 - Star counts and README contents change over time.
 - Not finding something in a limited search does not prove it is new. Treat every "we found no tool that does X" above as a statement about our search, not about the world.
+

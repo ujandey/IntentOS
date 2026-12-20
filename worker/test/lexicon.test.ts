@@ -46,3 +46,4 @@ describe("detectLexicon", () => {
     expect(detectLexicon("a swarthy zergling-free github thing with maximal tokenization").total).toBe(0);
   });
 });
+

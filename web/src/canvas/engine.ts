@@ -743,3 +743,4 @@ export class CanvasEngine {
     this.panBy(dx, dy, 10);
   };
 }
+

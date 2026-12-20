@@ -117,3 +117,4 @@ export function mergeKit(base: KitFile[], tailored: KitFile[]): KitFile[] {
   const replaced = new Set(["skills.md", "mcp.example.json"]);
   return [...base.filter((f) => !replaced.has(f.path)), ...tailored];
 }
+

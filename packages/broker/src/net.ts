@@ -122,3 +122,4 @@ export async function safeDownload(raw: string, policy: DownloadPolicy, signal: 
   }
   throw new UnsafeUrlError("too many redirects");
 }
+

@@ -65,3 +65,4 @@ describe("Gemini engine", () => {
     await expect(intentRunner({ GEMINI_API_KEY: "gk" }, workersAi, "gemini", down.impl)(chatBody("x", lexicon, []))).rejects.toThrow("Gemini unavailable");
   });
 });
+

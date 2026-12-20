@@ -18,3 +18,4 @@
   },
   "include": ["src", "dev", "vite.config.ts", "../shared/contract.ts"]
 }
+

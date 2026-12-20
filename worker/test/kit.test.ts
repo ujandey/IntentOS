@@ -94,3 +94,4 @@ describe("kit", () => {
     expect(kit[0]!.content).not.toContain("## Do not");
   });
 });
+

@@ -32,3 +32,4 @@ describe("content-addressed store", () => {
     await expect(s.owned("work", "link", "file")).rejects.toThrow("symlink inside data dir");
   });
 });
+

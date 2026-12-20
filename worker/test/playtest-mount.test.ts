@@ -34,3 +34,4 @@ describe("playtest mounted in the intentos worker", () => {
     expect((await call("/")).headers.get("content-security-policy")).toBeNull();
   });
 });
+

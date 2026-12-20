@@ -65,3 +65,4 @@ export function slugId(s: string, fallback: string): string {
     .slice(0, 40);
   return /^[a-z0-9]/.test(v) ? v : fallback;
 }
+

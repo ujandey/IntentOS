@@ -130,3 +130,4 @@ export async function callIntentModel(run: ChatRun, transcript: string, lexicon:
   const { out, source, engine } = await run(chatBody(transcript, lexicon, answers));
   return readModelOutput(out, source, engine);
 }
+

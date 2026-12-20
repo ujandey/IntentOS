@@ -74,3 +74,4 @@ export function Leaderboard({ me }: { me: string }) {
     </section>
   );
 }
+

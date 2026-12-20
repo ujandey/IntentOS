@@ -141,3 +141,4 @@ export function buildReceipt(p: Project, sanitized: boolean, now = new Date()) {
 }
 
 export type ProjectReceipt = ReturnType<typeof buildReceipt>;
+

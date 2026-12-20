@@ -145,3 +145,4 @@ describe("merging model output", () => {
     expect(r.brief.mustHave.map((m) => m.text.toLowerCase()).join(" ")).not.toContain("purple");
   });
 });
+

@@ -221,3 +221,4 @@ export function parsePlaytestFile(raw: unknown): { ok: true; spec: SiteSpec; goa
   const spec = parseSiteSpec(raw);
   return spec.ok ? { ok: true, spec: spec.spec, goal: null } : spec;
 }
+

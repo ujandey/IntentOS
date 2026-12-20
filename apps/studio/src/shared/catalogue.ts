@@ -5,3 +5,4 @@ export function catalogue(raw:string) {
     return [{name:m[1]!.trim(),price:Number(m[2]),tags:[],blurb:""}];
   }).slice(0,60).map((item,i)=>({...item,id:"product-"+(i+1)}));
 }
+

@@ -44,3 +44,4 @@ export function resolveCorrection(text: string, spec: SiteSpec, past: HistoryEnt
   if (groups.includes("typeSize") && (big || small)) return { kind: "apply", label: small ? "Headings smaller" : "Headings bigger", ops: small ? NUDGES.headingsSmaller(spec) : NUDGES.headingsBigger(spec), source: "control" };
   return { kind: "none", message: "I could not match that to a control. Use the sliders, or say things like \"headings smaller\", \"more spacing\", \"motion off\" or \"undo the spacing\"." };
 }
+

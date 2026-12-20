@@ -238,3 +238,4 @@ export function goalFor(brief: Brief): Goal {
 export function recipeName(layout: Layout): string {
   return RECIPES[layout].name;
 }
+

@@ -62,3 +62,4 @@ export function searchAssets(query: string, kind: string | null = null, limit = 
 export function catalogueEntry(id: string): CatalogueEntry | null {
   return CATALOGUE.find((e) => e.id === id) ?? null;
 }
+

@@ -15,3 +15,4 @@ The delivered ZIP is a Git source archive. It excludes dependencies, model weigh
 ## Left
 
 Read KNOWN_LIMITATIONS.md first. Prioritize multilingual false negatives and false positives with a fresh independent human-labelled split. Verify the actual Ollama 4B structured path, including recovery and corrections. Recheck offline browser tests, provider opt-in, and compatibility before release. No submission, deployment, paid use or real customer testing has occurred in this pass. Historical dates and deployment claims in older documents belong to the previous snapshot.
+

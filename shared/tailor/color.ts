@@ -80,3 +80,4 @@ export function summarise(colors: { rgb: Rgb; weight: number }[], max = 5): Pale
   }
   return out;
 }
+

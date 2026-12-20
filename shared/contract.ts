@@ -141,3 +141,4 @@ export interface LeaderboardRow {
 export interface ApiError {
   error: string;
 }
+

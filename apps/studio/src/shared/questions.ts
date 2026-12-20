@@ -74,3 +74,4 @@ export function applyAnswer(brief: Brief, q: Question, optionId: string, by: "us
   out.revision = brief.revision + 1;
   return out;
 }
+
